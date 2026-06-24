@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajo Práctico Completo - Escuela Secundaria de Innovación Misiones</title>
+    <style>
+        /* CONFIGURACIÓN DEL ESPACIO DE HOJA A4 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #525659;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2c3e50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 80px 0 40px 0; /* Espacio superior para que el botón no tape el contenido */
+        }
+
+        /* BOTÓN DE DESCARGA FLOTANTE */
+        .boton-descargar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #8e24aa, #6a1b9a);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 11pt;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 10000;
+            transition: transform 0.2s, background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .boton-descargar:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #a32cc4, #7b1fa2);
+        }
+
+        /* Estructura de Páginas A4 */
+        .hoja-a4 {
+            background-color: #ffffff;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm 15mm;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        /* ENCABEZADO INSTITUCIONAL */
+        .encabezado-tabla {
+            width: 100%;
+            border-collapse: collapse;
+            border-bottom: 3px solid #6a1b9a;
+            margin-bottom: 25px;
+        }
+        .logo-contenedor {
+            padding-bottom: 10px;
+            vertical-align: middle;
+        }
+        .encabezado-datos {
+            text-align: right;
+            font-size: 10pt;
+            color: #34495e;
+            line-height: 1.5;
+            vertical-align: middle;
+            padding-bottom: 10px;
+        }
+
+        /* CUERPO Y TEXTOS */
+        h1 {
+            text-align: center;
+            font-size: 16pt;
+            color: #2c3e50;
+            margin: 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        h2 {
+            font-size: 12pt;
+            color: #6a1b9a;
+            border-left: 4px solid #8e24aa;
+            padding-left: 8px;
+            margin: 25px 0 12px 0;
+        }
+        h3 {
+            font-size: 11pt;
+            color: #34495e;
+            margin: 15px 0 8px 0;
+        }
+        p {
+            font-size: 11pt;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+            font-size: 11pt;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+
+        /* CONTENEDORES ESPECIALES */
+        .contenedor-diagrama {
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .diagrama-svg, .imagen-enfoque {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        .imagen-enfoque {
+            max-height: 220px;
+        }
+
+        /* ESTILOS DE LA CARÁTULA */
+        .caratula {
+            background-color: #ffffff;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 30mm 20mm;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .caratula-decoracion {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 15px;
+            background: linear-gradient(90deg, #6a1b9a, #8e24aa);
+        }
+        .caratula-header {
+            text-align: center;
+            width: 100%;
+        }
+        .caratula-institucion {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #2c3e50;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        .caratula-linea {
+            width: 60px;
+            height: 4px;
+            background-color: #6a1b9a;
+            margin: 15px auto;
+        }
+        .caratula-centro {
+            text-align: center;
+            margin: auto 0;
+            width: 100%;
+        }
+        .caratula-titulo-principal {
+            font-size: 26pt;
+            color: #6a1b9a;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+        .caratula-subtitulo {
+            font-size: 14pt;
+            color: #525659;
+            font-weight: 400;
+            margin-bottom: 40px;
+        }
+        .caratula-info-bloque {
+            background-color: #f8f9fa;
+            border-left: 5px solid #8e24aa;
+            padding: 20px 25px;
+            display: inline-block;
+            text-align: left;
+            margin: 0 auto;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .caratula-info-item {
+            font-size: 11pt;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        .caratula-info-label {
+            font-weight: bold;
+            color: #6a1b9a;
+            display: inline-block;
+            width: 110px;
+        }
+        .caratula-footer {
+            text-align: center;
+            font-size: 11pt;
+            color: #7f8c8d;
+            width: 100%;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        /* CONFIGURACIÓN DE IMPRESIÓN LIMPIA */
+        @media print {
+            body {
+                background-color: #ffffff;
+                padding: 0;
+            }
+            .boton-descargar {
+                display: none !important; /* Esconde el botón automáticamente al descargar o imprimir */
+            }
+            .hoja-a4, .caratula {
+                box-shadow: none;
+                width: 100%;
+                min-height: auto;
+                padding: 0;
+                margin-bottom: 40px;
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="boton-descargar" onclick="window.print();">
+        🖨️ Descargar PDF / Imprimir
+    </button>
+
+    <div class="caratula">
+        <div class="caratula-decoracion"></div>
+        
+        <div class="caratula-header">
+            <img src="image_364a7e.png" alt="Escuela Secundaria de Innovación Misiones" class="logo-institucional" style="margin: 0 auto 15px auto; height: 80px;">
+            <div class="caratula-institucion">Escuela Secundaria de Innovación de Misiones</div>
+            <div class="caratula-linea"></div>
+        </div>
+
+        <div class="caratula-centro">
+            <div class="caratula-titulo-principal">Trabajo Práctico Integrador</div>
+            <div class="caratula-subtitulo">Modelado de Sistemas y Lógica de Control de Accesos</div>
+            
+            <div class="caratula-info-bloque">
+                <div class="caratula-info-item"><span class="caratula-info-label">Asignatura:</span> Matemática Aplicada & Tecnología I / Lógica y Sistemas Computacionales</div>
+                <div class="caratula-info-item"><span class="caratula-info-label">Ciclo Lectivo:</span> 2026</div>
+                <div class="caratula-info-item"><span class="caratula-info-label">Estudiante:</span> [Nombre del Alumno]</div>
+                <div class="caratula-info-item"><span class="caratula-info-label">Curso/División:</span> [Curso]</div>
+                <div class="caratula-info-item"><span class="caratula-info-label">Profesor:</span> [Nombre del Profesor]</div>
+            </div>
+        </div>
+
+        <div class="caratula-footer">
+            Posadas, Misiones, Argentina &bull; 2026
+        </div>
+    </div>
+
+    <div class="hoja-a4">
+        <table class="encabezado-tabla">
+            <tr>
+                <td class="logo-contenedor">
+                    <img src="image_364a7e.png" alt="Escuela Secundaria de Innovación Misiones" class="logo-institucional">
+                </td>
+                <td class="encabezado-datos">
+                    <strong>Ciclo Lectivo:</strong> 2026<br>
+                    <strong>Asignatura:</strong> MATEMATICA APLICADA & TECNOLOGIA I
+                </td>
+            </tr>
+        </table>
+
+        <h1>1. Análisis de usuarios y acceso</h1>
+        <p>Se les entrega una lista de usuarios con distintos perfiles:</p>
+        <ul>
+            <li>Administrativos (A)</li>
+            <li>Técnicos (T)</li>
+            <li>Visitantes (V)</li>
+        </ul>
+
+        <p>Lista de usuarios:</p>
+        <ul>
+            <li>Juan: técnico</li>
+            <li>Marta: administrativa</li>
+            <li>Laura: visitante</li>
+            <li>Pablo: técnico y administrativo</li>
+            <li>Sofía: visitante con credencial</li>
+            <li>Carla: administrativa</li>
+            <li>Diego: técnico</li>
+        </ul>
+
+        <h2>Actividades:</h2>
+        <p>Clasificar los conjuntos:</p>
+        <ul>
+            <li><strong>Conjunto A:</strong> pueden acceder al Área Administrativa.</li>
+            <li><strong>Conjunto B:</strong> pueden acceder al Área Técnica.</li>
+            <li><strong>Conjunto C:</strong> requieren supervisión para el ingreso.</li>
+        </ul>
+
+        <p>Representar los conjuntos con un diagrama de Venn, mostrando intersecciones (Ej: algunos técnicos también son administrativos).</p>
+
+        <div class="contenedor-diagrama">
+            <svg class="diagrama-svg" width="460" height="340" viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="480" height="400" fill="none" stroke="#000000" stroke-width="3"/>
+                <text x="25" y="395" font-family="'Segoe UI', sans-serif" font-size="20px" font-weight="bold" fill="#000000">U</text>
+                <text x="25" y="45" font-family="'Segoe UI', sans-serif" font-size="20px" font-weight="bold" fill="#000000">B</text>
+                <text x="390" y="45" font-family="'Segoe UI', sans-serif" font-size="20px" font-weight="bold" fill="#000000">A</text>
+                <text x="295" y="270" font-family="'Segoe UI', sans-serif" font-size="20px" font-weight="bold" fill="#000000">C</text>
+                
+                <circle cx="170" cy="140" r="115" fill="none" stroke="#000000" stroke-width="3" />
+                <circle cx="310" cy="140" r="115" fill="none" stroke="#000000" stroke-width="3" />
+                <circle cx="240" cy="305" r="75" fill="none" stroke="#000000" stroke-width="3" />
+                
+                <text x="110" y="100" font-family="'Segoe UI', sans-serif" font-size="18px" font-weight="bold" fill="#000000">Juan</text>
+                <text x="110" y="165" font-family="'Segoe UI', sans-serif" font-size="18px" font-weight="bold" fill="#000000">Diego</text>
+                <text x="240" y="135" font-family="'Segoe UI', sans-serif" font-size="18px" font-weight="bold" fill="#000000" text-anchor="middle">Pablo</text>
+                <text x="360" y="100" font-family="'Segoe UI', sans-serif" font-size="18px" font-weight="bold" fill="#000000">Marta</text>
+                <text x="360" y="165" font-family="'Segoe UI', sans-serif" font-size="18px" font-weight="bold" fill="#000000">Carla</text>
+                <text x="240" y="285" font-family="'Segoe UI', sans-serif" font-size="18px" font-weight="bold" fill="#000000" text-anchor="middle">Sofía</text>
+                <text x="240" y="335" font-family="'Segoe UI', sans-serif" font-size="18px" font-weight="bold" fill="#000000" text-anchor="middle">Laura</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="hoja-a4">
+        <table class="encabezado-tabla">
+            <tr>
+                <td class="logo-contenedor">
+                    <img src="image_364a7e.png" alt="Escuela Secundaria de Innovación Misiones" class="logo-institucional">
+                </td>
+                <td class="encabezado-datos">
+                    <strong>Ciclo Lectivo:</strong> 2026<br>
+                    <strong>Asignatura:</strong> Lógica y Sistemas Computacionales
+                </td>
+            </tr>
+        </table>
+
+        <h1>2. Conditions de acceso y lógica proposicional</h1>
+        <p>Proposiciones:</p>
+        <ul>
+            <li><strong>p:</strong> Es técnico</li>
+            <li><strong>q:</strong> Tiene permiso</li>
+            <li><strong>r:</strong> Viene acompañado</li>
+        </ul>
+
+        <h2>Actividades:</h2>
+        <p>Establecer las condiciones de activación de las puertas:</p>
+        <ul>
+            <li>“Si es técnico y tiene permiso, accede al área técnica.”</li>
+        <div class="contenedor-diagrama">
+            <img src="image_4217aa.png" alt="Tabla de verdad operacional p y q" class="imagen-enfoque" style="max-height: 180px;">
+        </div>
+            <li>“Si es visitante y no viene acompañado, no accede.”</li>
+        <div class="contenedor-diagrama">
+            <img src="image_27ab01.png" alt="Tabla de verdad operacional control de visitantes" class="imagen-enfoque" style="max-height: 220px;">
+        </div>
+        </ul>
+
+        <p>Elaborar tablas de verdad y expresiones lógicas para las reglas de acceso.</p>
+
+        <h2>3. Diseño del sistema de control</h2>
+        <h3>Actividades:</h3>
+        
+        <p>a) Representar como sistema, subsistemas y suprasistema.</p>
+        <ul>
+            <li>El sistema principal: control de accesos.</li>
+            <li>Al menos dos subsistemas (ej: validación de identidad, apertura automática).</li>
+            <li>Los componentes de cada subsistema (lector de tarjeta, sensor de movimiento, etc.).</li>
+        </ul>
+
+        <div class="contenedor-diagrama">
+            <img src="image_36b31e.png" alt="Representación de Sistema, Subsistemas y Suprasistema" class="imagen-enfoque" style="max-height: 280px;">
+        </div>
+
+        <p>b) Analizar como sistema (enfoque sistémico) el sistema de control de acceso automatizado.</p>
+        
+        <div class="contenedor-diagrama">
+            <img src="image_36ab9e.png" alt="Diagrama de enfoque sistémico de control" class="imagen-enfoque">
+        </div>
+
+        <p style="margin-top: 15px;">c) Analizar el sistema de control de acceso automatizado con sus entradas, procesos y salidas de flujos.</p>
+
+        <div class="contenedor-diagrama">
+            <img src="Sin título.png" alt="sistema de control de acceso automatizado" class="imagen-enfoque">
+        </div>
+
+        <h2>4. Síntesis interdisciplinaria</h2>
+        <p>Actividad:</p>
+        <p>Responder a las siguientes preguntas:</p>
+        <ul>
+            <li>
+                ¿Cómo se integran la lógica matemática y el análisis de sistemas tecnológicos?<br>
+                <strong>La logica matematica nos permite analizar entre 0 y 1 tomar una decision teniendo en cuenta una condicion</strong>
+            </li>
+            <li>
+                ¿Qué ventajas tiene usar lógica proposicional en el diseño de sistemas automatizados?<br>
+                <strong>La ventaja que tiene de usar logica proposicional en el diseño de sistemas automatizados determinar si hace una tarea (VERDADERO) pero no esta cumpliendo otra accion que le sucede a la anterior (FALSO) entonces no cerrariamos un circuito;</strong>
+            </li>
+        </ul>
+    </div>
+
+</body>
+</html>
